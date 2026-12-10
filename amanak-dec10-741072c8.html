@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير أداء أمانك | 27 نوفمبر – 10 ديسمبر 2026</title>
+<meta name="claude:search" content="تقرير أداء عربي لصفحتي فيسبوك وإنستغرام مع الصرف الإعلاني لمدة أسبوعين. يعرض بطاقات الأرقام الرئيسية ورسوماً بيانية يومية وجدول الحملات والملاحظات. تصميم بتدرج أزرق وبنفسجي مع شعار الوكالة. Social media performance report and ads dashboard.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+--bg:#f4f6fb; --card:#ffffff; --ink:#14213d; --muted:#6b7280; --line:#e6e9f2;
+--fb:#1877f2; --ig:#d62976; --ig2:#962fbf; --amber:#f59e0b; --green:#059669; --navy:#0b2a5b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 60px}
+header{background:linear-gradient(135deg,#0b2a5b 0%,#1877f2 55%,#962fbf 85%,#d62976 100%);color:#fff;border-radius:22px;padding:38px 36px 60px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:-60px;bottom:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.brand{position:absolute;top:28px;left:32px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);padding:8px 16px 8px 8px;border-radius:16px;backdrop-filter:blur(6px);z-index:2}
+.brand .logo{width:54px;height:54px;border-radius:10px;background:transparent;color:#0b2a5b;display:grid;place-items:center;font-weight:800;font-size:18px;overflow:hidden}
+.brand .logo img{width:100%;height:100%;object-fit:cover}
+.brand .bname{font-weight:800;font-size:17px;direction:ltr;text-align:right}
+.brand .bsub{font-size:12px;opacity:.85}
+@media(max-width:860px){.brand{position:static;display:inline-flex;margin-bottom:16px}}
+header .tag{display:inline-block;background:rgba(255,255,255,.18);padding:4px 14px;border-radius:999px;font-size:13px;font-weight:500;margin-bottom:14px}
+header h1{font-size:36px;font-weight:800;margin-bottom:4px}
+header p{opacity:.92;font-size:16px}
+.period{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.period span{background:#fff;color:var(--navy);font-weight:700;padding:8px 16px;border-radius:12px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-38px;position:relative;z-index:2;padding:0 18px}
+.kpi{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(20,33,61,.08);border-top:4px solid var(--c)}
+.kpi .lbl{color:var(--muted);font-size:14px;font-weight:500}
+.kpi .val{font-size:32px;font-weight:800;margin:4px 0}
+.kpi .split{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.kpi .split i{font-style:normal;font-weight:700}
+.kpi .sub.pending{font-size:13px;color:var(--amber);font-weight:700}
+.sec-head{display:flex;align-items:center;gap:14px;margin:44px 0 18px}
+.badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.badge.fb{background:var(--fb)}
+.badge.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.badge.ad{background:var(--amber)}
+.badge.sum{background:var(--navy)}
+.sec-head h2{font-size:23px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.mini.four{grid-template-columns:repeat(4,1fr)}
+.m{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 4px 16px rgba(20,33,61,.05);display:flex;justify-content:space-between;align-items:center}
+.m .lbl{color:var(--muted);font-size:14px}
+.m .val{font-size:26px;font-weight:800}
+.m .chg{background:#ecfdf5;color:var(--green);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(20,33,61,.05)}
+.card h3{font-size:17px;font-weight:700;margin-bottom:2px}
+.card .note{font-size:13px;color:var(--muted);margin-bottom:14px}
+.chart-box{position:relative;height:270px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{padding:10px 8px;text-align:center;font-weight:700}
+thead tr.top th{font-size:14px;color:#fff}
+thead tr.top th.fb{background:var(--fb)} thead tr.top th.ig{background:var(--ig)} thead tr.top th.d{background:var(--navy)}
+thead tr.sub th{background:#f3f5fb;color:var(--ink);font-size:13px}
+td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+tfoot td{font-weight:800;background:#fafbff}
+.tbl-wrap{overflow-x:auto}
+.insights{display:grid;gap:12px}
+.ins{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 4px 16px rgba(20,33,61,.05)}
+.ins .ic{flex:0 0 38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.ins b{display:block;margin-bottom:2px}
+.ins span{color:var(--muted);font-size:14.5px}
+.spend-empty{border:2px dashed #fcd34d;background:#fffbeb;border-radius:18px;padding:28px;text-align:center;color:#92400e}
+.fineprint{font-size:12.5px;color:var(--muted);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.mini,.mini.four{grid-template-columns:1fr}header h1{font-size:28px}}
+@media print{body{background:#fff}.card,.kpi,.ins,.m{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><div class="logo" id="agencyLogo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABwCAYAAADG4PRLAAAk7UlEQVR42u2debxeVXnvv89ae+93PvOQOWROIEBijCAoCgilyiwpg6ClaKW1rUO1RS4XtF6rrdbq59ZabR24AlcIxQFUFBQFI0iYhKAhhJCQ8czjO+6917p/7PdMyXuSk3PeHII3zyc773vO2XvtvddvPcN6nmc9C47RMTpGx+gYHaNjdIyO0TE6RsfoGP3/RHKUt/eaJjvcITb635Y7ScQeLc+oYJ2OPo/RYYFrrbLWamutejU4RsqghaN+p2k9KX64DbVWrUsO1lJb9e/eOn6zbUBrK+w751k+ytX8C9fwf86Fa849mX3ADMiLiBkFpgbMZDhTJsd1GIBM00lLjTIXYM1bxMoCqyQetSijbiD73UTG3HV4+IlwwG+lwmOWzxv9f3S6jPNSst+t1TjPIhVvN/w3Ge/Z9usaBY5At6/575U7WTG3icXcwmlL6tjw4TcMnVgAtgEPA/eKyJYhrhwN7ETIOUzwNBCmWla2Yu0njYRXiagMKBCh4gCSgw0bYfgKUQecIOMAKPt1uZTPldHACgdpb0hHCYbxAJRxAKz8LOw3rBTCt9sbuXPWLlbG9vBUZw2duZCmpB46eSVwIXCLtfZ24BYRabfWahEJjwAHrtOwPkw0nrBWKW4XUUusDQEbRK+ihIm+ZMVRLxMGUIlFlwEIrOBb8I0isEPmgqDUaMUcDRQ7qi0t4IjgaYsjFl2+mbFgRSYM4AG8P+q8otU89brfc3frxdwQrOO771/Cxatn44cGV6uhRxpioi3A1SKy8XA40Zm42FwfJpuWv07gfsE2WBv4IE50TIO1JBEgAZANFCUDGqHGs8xPGObGA+YkDLPihqaYpcaxJLQtc6bgG8iGQo8vtBcVu/OaVwoOe4qajpKiECq0QEJb4soiQDg8IA6fAxyB7kD4v+31XNKyiRvCC9iwvZ+LV89GxooCW36tpcD91tpzROSpiYLoTJRLM5nljUbkjgg8EyDKnY45jpaoIwcCITBQ68GauoBT6n3W1oesqDHMTlhqHYsnBrEGrAETYuwIAiKCKAGlQRQhQs4oOouKl3OK3/Y5PN7j8VS/x86CxjeKpBOByZDSP+hUYSyFFjIqZH1HA+/P7mZ+fA8/394Scb86QL67ZRAbgDustacDPdZaOZRh40zQaAlNjBsEvczaIDjSXDcEXNFCr69IO5Y3N/q8vdXnzOaAZTWWtDbYwKdYKFLMBgwaCLULbhwbS6HiCaz2sJFwhzDAlorYYg4p5ZCgiMbQrBVz0h5nNXiECx3aioonex3ub4/zYGecl/MOWqDGHeHKiXCgBeLasjkf4+kuw2Xzfs8X246nsy9HU20Saw/QyU4ZxGXA34vI35Wt03AqOlABJtG4bJaIPCdIfQWlMKLNpqgDh4DLGyEfCPOShktnlbh8js+qektcQoqFArl8EV+52Jpm9Kwl6DlLUbOX4sxciK5rRsXTSDwJTgw7dH8TYIsFbGGQMNtP2LGTYPcWzJ4XCXe9gG1/BV0cJKaFZDKBdl12FzQ/a3e5fU+KX/fG8Y1QOxrIQ7ybFugOHP60pZ1L18zhPP6WB/56JW9b0UJo7P6cODLjhx7gRBHZcyhR6kxEfIqoPxaRBqwJQfSR4DpHwDfQVxIWpi3XLc1z1fyA41KWYqFEtjdLvxNHZi/HWflmUieegTvveHTTTCb8QJlR35etGVFA+RxB23ZKv3+U0qZfUdjyOHS3UeM6XDMnwZ/MKfJIp8tXX0nzk44kBqHGMRzKVDQWMjrkwd5ars/uIhVr59e78rxtxbi6Vcoc1wCcB3zjUEwmE7M8l31LKf1urDHDAFaJA3W5qR5f0ehZ/nJBgfcv9JmdgsFsnnyugDTPwXn92/FOvRBv8WqcWHy0SyPSeWMsQzm4g8uOHuxEenGo04Ggcw/Fpx7Af/R7BFs24gQFamoyoDQPdTh8flsdD3XHSTmWhILAVn63aGBaOgOXW4/fye1z301uzSX8/H0rMNaipOJzhmXJd6uIXHuoacUhOHC9LXPg/ANFdnW4rmggHwjrZpe4ZUWBE+qEwVyR9s4cau4K4me/m/jpl+DWNY8a2mG5s4YOfXgaVg7wa5WBjTrVa5qFd+57MOe8m8LvHqX4s2/T88SPUcU+zmzK8ObGDm7fleQz2+rYWXBodM1BLVYRxYPtMd40+0W+0JanFPh4jnsoxpq/n1g9bAClPCAF8KrtrHYVdJeEWTHDf6zK8a75hlJo6OjsQ2YsJH7F9STeeiVuInkgaKrKUnyIa2UsVyulSJ5wGokTTqOw9Wny932Fnsfvw8Fy3XHC25oK/M8t9dy5L0WNtjjqQIsjtEJah/yqP83b8q9Q7O1ha2eR42e443Hh0C/iZSvUHMwaVa9G+EMLdBeEc1t8fvmWQa5ZYOnpzzJQDHEu+GtqPvUjav74ugi8MIw6VGlQ6gjIgXEAVTp6WhNNTRKLV1P/oa+RvOE7mAUn09HRQ5Mb8K1VnXz5+E5EonmmU6GfY2LYWYrT29PLzPxunuv0x0QnphhNmMbQhUTyoK8kfHRpke+flmd2Umjv6MIuXEXypnuof/cn8OqaI46zFrSeHtDGfWgVufmsQYwhddIZ1N7yfbwrbyIfGHoGi7x3fo4frtnDwqRPj69xKxiXoWh+22lYWnyZJ3bnqxkOmj7wfAMlI3xldY7PrfIplAIG+wdwLvwgtTd/j9SyNSPAqVcZuAO4UkVgmhDHi1H7zg+TvPFu7MxFdHT3s6re8OM1e3lLQ54OX+PIaGtUiCvLM/0uC3I7eHHvYNX0kZou8IZcX995Q5b3L7Z09ecJtEfsb75G/btvwY3FwJijD7gDXibywmJCksvXUnPLvehTL6K3u5taT7h7dRvvbB2kcxQnWiChDDsKcZyBfbR1dxMYi1Jy9AMYcZ7gCqw/NcfF86CjZwAaZ5O88W5qTr8IGeY69dpJZFAajMHL1FL7kf/Cvfgj5Pp7sQjfPLGDK2cM0OGrYU5UWAasQ1dvP/GuvezoD6uiB49oj0U+uOgp71ib449mQ0dXP3rectI33UNy8ckQBkc/1x1MP1qLtoa6d92Ed82nKA4OUDLCV1d2cGlLlk5f4YrFWBCt2NvvE/bsZHsZQDNFBNWRzgkphMJXX1fgHXMkAm/+StIfv5NYy5zIwtQOr2kamouakJoL/gLv2s9Syg7gW+E/V7ZzZkOebl/jiMUVYXdeUD272dldOLqNGEdgwBc+eXyBqxcYOvsGUbOXkL7hDrz61shY0Rr+UHLDlIYwoOa8P8O7+h8oDvShteLrK9tYkioxECriytATaKR7Hzva+49eAB2B3pJw1Tyfj68I6B4sQaaJ1N/eitdQBk/9oYC3n4FjQjIXXI9z8YfJ9nTTmhC+dnw7MWUJLQTi0tvTzSud3UcngFogG8LxNYYvriqRCyzGGOIf+Arx2YsisTkKPGttlQ8qHHb6xKlSiAnJXPU/UKddSm9PH6c0BHxqcRf9gUKUIpfN0t/WiSn311EDoJQ98Arh31YVaIgr8n19OFfeTPqkN1UUmyJS5YMKh0yvOBWFtpbM+z4Pc5bTPZjnvfMGuKyln57AISgWaW/bS7cfnT6V4eVUm/t6i8LfLS9x5kyho6sXdepFZM7/84pis1Ao0t3TSyaTJh6LEYTBATlsk8/skTHOasdxcBw9fZxoQrxMHfH3f5H8py6mGMA/LO5mQ3+abM7Svq+Nnjw0uVIpuDv9AKoh0Vlr+Nhyn4FcAPUzSV37j2jsfllnEZV8n0c2PM7//vdvsXN3G5maDKExw9w05Lwe+l7xs8x1Iz+rkZ8RHMehu3eAD/3lu/jAdesIQ4PWanr0YRiSXraG4KIPk73z0yxoqueG47r50LMpnI599OVLUONhx03MmEYABQhC4aYVRRpjis6uLLH3/BPxxhnjGi01mTSXX3YBa1at5Ir3fJAnNz5DorYGExqiJLcROSgIImo/QEf9PHxO+RoEJQrHcejs7qWnp2z1GXPwvhq+vkrzRGNIX/QBep+8n56dz3H1HOGeXQ4/b+9lb08OWj2mgF91dKAuTxnOagm4ZK6lp68fdeJbSb113SEtzjAMWbx4AT/87jdYtHQBCkgm4yTiMeLxGImDHt4BR3z4e4x43CMei767ZfEprhN17HhHNfVluS3HixG/8iZ8A54YPrqoH3+gj52dg1O3+KuT5x8964eXBrhYAnFIr/s7dNnddFDwtSYIAlpbmvjQX13HX3/4Zrx4IyY0CGBHhepERVHTYelqR0KEw+G8YaMlSik0ymKMxZaHuP/CRjSmLNLtWBkS+qjWBaiGmUxJMR3AhSGpk8+gtPYd9P3mB5zVkuGtO9p4oW2g7PB4FUXoEPed2RLwthnQ19ePe8pFJFa8IUp1mIB/UymNtZZ3nHcmt3y6gZIfoPe/Tpi8qLEGiSXh5Y0M3HgOTjI9EoUfpbNstg/31AtJf+w2piTXKnCiAImLP8jg0w8gGP68dR8/7u6eQMx9OqYRFt63IMATQ+DEiL/j+ujV7eF4o4SmpgaaGhsIgxBRaqz5f5D+rDyVkFHGEIjW8PCd0YCKpcCLg5ccOZwYUttC8PwGwp2bh2OAVQtFGUN84Yk4a85jYCDHmXWDLCjuJCg7Pl4VABWQK1ue586C/oFBnJVvJrbs9ZOKLpjQUCgWCU1IGISEYXggB46jR4fOH/4c+h4EhNol2L0Fnv9lBJ4JRpKhRh9KYbP9lDb8N1ULme8nRGLnXEtJeWSUz4X9vyI/RRTUVKcOQShcMjugwbMUA4P3lquiRg9j9A7100vbdpDL5qivqyWVSpBIJsZJmxxLiUScdCpJKpkofyZJpRKkUgmSCY9MYxOpTQ9gu9sRxxsfGBMi8ST+Y/di8wMjsb+qpSMY4svXohavwQ8tS/dsINXfGcEwycHiTH40WQIrpBzL+bMspXwBmbmY2KozK6w2OpQOjGTIksXH8cSvfoDSCq01O17ZwyVX/CX5QgGlnTFGhYgQhoaaTJp77/w3mpoaIsNHHSh2re8T/9fL6e8M0a4zPibWghcn3LsV/6kH8E6/dCTIXA3+swalNc6pFxFu/jV+1x6CZ36Gd8bl0YCfRMqtMxXWHQyFUxtCVtZDtjeP85azcZPpSTurM5k0mUx6jEiV0a6m/fWgtYgIc2bNoKGhdvyGN/2Cvrat2Hh6ApIhSucoPbI+AlCqOOkvtxV73TkM3vMv6L59lJ56IAJwkhavmpK3yMBZLYaUNpSUh7f6nGosPcYYg7WWUsmf0DUl3x9z3fARhlgLAw/eRhgGE+skY5B4iuD3jxLueD66pmrGTNSW2zwHWbQarCXc+hR2oKtsNNnpA9BYcJTlTU2WoFiCpjm4i1cftvg8lEU5keSfik5tLKI1tv1lwud+iUpkDjknHZkbOdh8P6Vf3V19Y8ZalIBeeQZWKWxvG8GLTw5Pd6YFQAGKRpiZsJxQZynk8ziLVuOka8qyXKoY05+kGWGiq0obvovt7wLHnXhLJkTiKUqP34fN9lbXmCkPR3f5KdhYBkoFgq1PTXqgqKlkmS1LW1riUAwMzqLVZevTHgVVSyxohS0VKD32PYglJs59w8ZMArNvG/5TPx3xoVZRD7ozF2Kb5gCGcNtvRwWEzfRwIAZW1try5D2Os/DkI18qZqJNh9GKgODZhwhf2Rx5YSqKp4M4rq0F5VB6ZH1ZqqjqvYM1OMk0MnMRWItp3wHFLIhgpnMeuDRjoqyyVC1O63wqVhKoJm72MEQEUHz4ruiicVdhhuCXKo8MEyKJNP7m3xBu31RdY8ZGnlk1cwlWNKa/k7B9J5Pxq00KQEMUWD8uDYHvI3WtqEzDka/VJBPzeyIKs3crwaaHkXg6SuPYzxq0QQlVPwN37XnYYray10hpKAxGXHgEPDN69hKsUlDIYjp3TuoeajJ9GFpIapgRh8APUPUz0fFEeYTKEUlPPFy3TnHDPdjBnrLxUkEPFXI4J7yZxLq/R0RX7jgTIvE0pY0/itpSqqog6qbZ0Spiv4Tp7ZgeAIcMvJRjqXUhCENUXfMRMGAmgWTZ/2oLWfzHvh/pvopGgQXXxX39eaiZi9FL1mALFbiw7Jkxbdvxn7h/2JtSrTihStdivQTYENvXMU0T+XLViJQDSScCU5I1cDSU5rOjjJddW8BLHNjhorDFPHruCpwVp4G1kccl8CsbKtaC41D81fpyNF+q9iKSyCBePDJkBromZQROSoQaIKEsMVXOQkukpwc3OzETPTJeZPwAaymPu/Z8JJYAAff15yGNM8EvHnhdWYyGL2wk2PbbcmgorM57xRLgRgBSyE7KhlBTmGYNr/ez2j06OFApwl0vEDz/KySRrtzRYYCk6vDeeOFQLCoyZk46qyxGdUVjxhZzlB65q7qvo53h+9nAn2Zf6H41x6ZF9dlDP1Npwz2R96TSmgulsYVBnBVvRM9eOsZrFDv90vI1plLAEUmk8J/4ceTVUboq+t4O54HYSbenJoueGXVPZcNXyWoZe57JDeA/9oOy8RKO64H3Trt0lNETcYBe8Ub0vOOxxXwFXWjBjWM6dlJ64kfV88wYU3b5yaTXiUzBFwq+LYvRYu7Vdb2UO9N/+kHCPS+WjRd7IHilAqr1ONxVZ491upsQcWN4bzgfivnKc0JrwHEpPXJ3OUZYBc+MX4CgFDmEYonpAdDaqOZkLhQKYdSAzQ28iqrPlqsLEumo8Tq2LD7dVWcjqZrI6izXVBv6dN/wDiRVC6FfwZiJwkzhi08QbH1yip6ZspM+Pwh+IcpnTdZO3zxQCWQDGPBBa4UZ6Gaalo9UdkvFk7D3RYLf/TryvFQSnyaERJrYOX8acZ7jlitfaNDRdz1nGe7qc6KOHcczY0sFSg/fNbVssvJ1JjcApUhkq9F1cDiCEXlbTiXMBUJnEZakHLI9+wjDEOcIrfezh0oZ1C7BI+sxuX50XXPkn91/euEX0C3zMV27Md17K4th7aCa55RTG8b3zPhP/gR72d8hdc2TzB+N2g77OqBUwGoXqWmevpwYJVAIYFcOnDoH09OGHeiBuqbqJcRO+A08TPdeSo/fh4qnKnOfNeXz9jD4z1cfPEdRu0giVdlIsRa8GKZrN6XH7yN27rWTzmUBCPe+hJgASWSiZOJJBAMmH06y8OKgII4L/Z0Eve1HxOF7yMBrIoN59iHM3m1RrudB7y9IPB15QBLpyofrHbwNYxHHi6L1YTClMJPZ/SJiQiRdh249blLZDGrSIk3gd32CEY0qZfG3P8+U04wPV/cpRVgsUHjojihxdyL3tqZsvo9zHGoA2hDiKYKXniHYsnEkOegw0+3DMMTs3QpYVMNMpKZxUoBMGkCt4HcDij5f8MQSbntmWq1QAYriMi9op7HrBXwnhkzbStxIp07KMzPkr+3cDW0vRxUb550waRedmuxilriC7VnhpUFLPOYRbH2S0PernD9iD6KHLUUj/MmsHLVeVI55+ixfg6Tq8H/78yiKcDhhpvJ5/rZnkYFucDz0otVjfbXTwYGOsgz6wuNdQiwex+7aQmnvtiOiB+04SVWz4yHnt+QZDGT8teZDhesme1QK8galqPLv9k0Ufvbtw84os4D/3C+RsBRlMyxbO+lsBmeqnfpQu+L9ix1Urhv/2V+QmLesbIkeOQbQYun1FVfMzLMgGdBVUpUXiIhA4GNL+UkEmi2IjuaYo0pS2sEeVPM8vJPPQs1cgJ619DCMj8h1F+YGMS88hhbQs5ehZyxkZN3cNAFoLMQcy4Yuxc5sSHPMIf/kTzBvfx9KjuwS5tAKcQV/MiuHP96C2zJ4qmkOeu6KaEHL4YCoFDafJdjyeFlEGqxfJH7R3xB/x18gtc0Vg7SHdPkpTfGFjci+bVhRuCe9Zbg8SUWOP3IcGHXi3pzioTbh2gUpslufpLj9eRILT6yev7CC7suGilPqSpxSXyQbqMriUylsMUf8so/hnXbJJEdKSP9N5xLufAGA1J9/Ae+MKwAIggBHRWVFQhOt75AJROIt4P/6u0hQhGQN7uvPm1I2n5ry9mpiWb9L46PRhQGKD6+fSjruIbOutQi+FdbNypPStnLhcRFsqYhqmY978pkjUwd7GEfog9Z4p1yI7dlH/MK/isALfSCqepEPIVcy6ImAVw5d+R27Mc8+hBIhvnQNeu7xUyr0p6YmyqK0ikc6NM90QzqTxn/s+/i9HVVJALI2WvdQKkWH75foL/jM8kqc31pgcFzu01DIlh3XdSMdJIdzRNa0u+ps9HEnEn/79VhrsKIJDHzq/q2c8pkNnPKZDXzyR1sJjD14QSEbeX/yD9+F6tuHj+bl5edHkmIKeTaqGmW1BgO4dbsmFotB507yP7+9KglAjqOY09rE7NZmZs5oYlZrI60tM7hyocPcmE/RjjPyrQHXG4m6T0Y8KRVVupixkMS7bkbSdRgriFL800+3cfN3nue5jiybOrN84q7n+fT9W6Mlb8aOU0RA4Q/2UvrFHSTiHq+oeh5teOOUA+LO1A0KiLtw1y6HDy4JmJ1Ok33gVkpnX41X0zgp3+jQopbZs2by4I9vH2PUGizul69lYMvL6Lg7vAZiTNJSIYeedzzO0rWTtu6Gm4sn8U67BEu0UUcptNz+xB50Joa4EZfajMcdG/fysXMWknT1gZ5WGxkvuQe+jbRtw63NsKnQQrqhccrZ7Koac7SYWDoKwn+8pEkmYtCxg9x9X51yNrPWiqbGepqb6mkqHy2Du5Btz2ATNSNVAkcfjgtBCXft28GJVT+TbHiaa/ff4Kxy8lWZ+4pd+yjd/zWS6Qw7Bgw/Lc7huKb0lJOhVXXMeki6lm/ucHmux5KprcX/6dfJ79g8qQUb+68XHF7rZwyD932FsHsvNj+IzfaNPXJ92L4ORLt4p5xf1VR/AUJjcbXw7lNmEQ6UCIoBgW8IB0pcvXYWCVcTGjv2ltZgRcje8wWkZw+xmMdtu1JkMzOpScWmzIFOtTwlnkBPSfjMZpfbThXUYB+52z6Bd+N3olJbU7BCh6rX20IO5XrE3nIFot2KaRO2VEDPXXaYE+yJLwW3Fm44dxHWwB0b92CBK9++mI//0aKyrSQHzPuyz20g+Plt1NfW8miXyw/bE7z+Ta0kY5FSkCk8Y9VKbQUWajzLXTsdLp8TcMGcWrqeeYDBn3yT2vOunVqN0KGFnvEkyfd/CV7NLb/L+Nx43iL+/txFMGrzyAMNF/BzAxRuvRFHReVPbtnaSNrLkW6dTXNsyiq6yvVCbeTmumFTjK68IZ6uofSdT5Hb/rspi9ID9ko61HGEKdp9DPR4lqcJsaIYuO1T2B2baKhJ8M2dGX7eGWd5nWCb5pLkQBvsVQXQAEkXNvcrbtzkkYlpVClP/ssfwB/sK6ew2SrUqJ7APO4I0+it4w7YRi4MQDsM/OwOwge/QU19Hc/1Km7Z1sRMt0h9bZp4Y2tVcmqr/qbRLpuW/3rZ5ZvbhMbaNGb7cwx89SPRnnvWTG/UfrrJRIXcc7//DaVvfRwvlaEUWP5mczOdJYcF8QJuTTOzW5qO3prZQ6uXPvJsnN90GuobGwgf/S79t96MVbos4uwfJnhKU9y5hfwX34tYQ40n3LClkd/0JvCUZVmiQHvNHFobM0cvgEMR+2wgXLMxwZ5sSLqhkeC+L9N/5+ciEM0fGCeWwSvt28Hg567BDnTRmHb5120Zvr67liYvpGTgxBqfXO0C5tW4Y5wWR922A0NcuHVQc8VvEuT9kGRdI6W7P0v/nf+MGYrc/yGAWN68pLBnG4OfvQLT8QpNtQlu25nk5q1N1DkhJSvU64CZGYfO+oUsqY2GupKjeOeWwEKda3m0S3P5bxIEJiRZ20Bp/Wfp/+ZNhOWKu1WrADHtZIcNltzW35L99GWY9h001yW5e3ecD/y+haQ2KIFcqFmWzOGm6wga55B2pm6BTsveSb6FhpjlwTaHdY8lKYaGTEMj/g//nb7PX0tpsD9yHO+fjHvUi8xo0Fnt0P/Yj8j942XY3jaaahLctSvOeze14kmUBC1AzijeVJtlmzeHha1Nr639A30TgfhAm8P5GxK05Q31TY2Ej99L/ycvIvfiM9HSLmtfG9xoQlCKILT03vk5il+6Dics0ZSJ8dXtSa57vgVXWXR5zyRbTgM5oyHPRmcxK+amX3v7B/oG6j3DY90O5zyc4olOS3NjPbL7BbL/61J67/tatJlwuUTxUakbh9L+lCa3+yV6//Fygrs/SyqVJOlp/sfmOj64uZmEsmgp718rUDSK+bESC2oULySWsrrZq5qbdlr3exvSiTvywnkbUnzjJUVDTYKEtvi3fpzeT19ObttzI7uZHS1ADq1gUprA9+n5wVfI3vx2eP5hGhvr6S4JVz7dzD+/XE+9a4Y3QBnq4KxRnFE7wIDXQGftPI5vdEZ2/n4tATgEYtKJPq97Ksl7N8YYDBVNjQ3I879k8BMX0v2tmyl27hkL5HSLVmvHcJwRxeCTP6P3ExcSfPsmEqZIU12aH+1zOefxGfywI0mzGx6wm7VgCa1wUVMvj8lCZjQ3Upd0q7aExDnEdE6VPWSlaubNhzZS7nWe5Rs7Yvy62+HTJxS4aE4GPwgZ+OGX6X/s+3hnXU3irHfhNc0ayw2j9oaoOmhDflSlQTShMRSeeYjC/f+JefYXuEqoa6xnTx5u3FTLN3ZlcAQaXENgx25xLkTic1Ys4M31Rb5ilvK6sv4zdhwn+EgfF0XEWmuViJhJRiPWCazHWrNDibbVnuyHFho8y/acZt3jadbtLvHxZQVObqonX+hhcP1nKT14K+4p5xN70zpiS1ajRkc0hlPR5fA37Bi1d/xYH2sU/PL7uihuvJ/SI3cSbtmIh6G+Nk0uFL6+I87nXq7jpZxLgxeJzMBWzl/tDzXvqOsnnkzya7OEL81LTLR7tk8kWHgIANcPbWT/CPCeIyVS49qSELhzt8dP2l3eM6/I9QuE5U0xSsUBBn7ynww8dAe5hatwVp2Nt+ps3DlLcTyvcj6MPZiwkLEcLCOO+KC7jdKLT+E//VP8Z3+JdO4k5moaa5JkQ8V/7/H4tx01PNobJ6ktTV5IaGX8Cs5RtI/Lm3t4WubRl5rFmpnxiRgwAjxCNQp3ACbRuGyWiDwnSP3IOi3Zf+HWqNbkgD0TKucejPqbCI5E88YBX9Ecs1w2u8g183zW1Fs8Cclmc+SLPiaeRs1agl64CmfR63DmH49umIGua0Jp56AvZctghYP9mN52gvZXCF96muClpwm3Pwc9+/AISKWSuJ7H3oLix+0xbt2V5vG+GBrIONH0wBzk3QShZIWWmOWZtZu52Xsn35x3LXs/fjKu44y3QnFoLPQAJ4rIHmutiIidShUBDYTJpuWfF3H+FhsEIM6RAHAk000omagmd8qBNzcGvHNWkTNbDPNTFscGFAsFCoUSvhGMl0AyDVDXiq5rQdJ1SLIWFUsQikYwSOBjcgOE2T5sfxemtw36O5BcP44NiDmaeCKGdl16fc1v+zT3tiX4YXuCrTkXT1kyTrQDzLAH5SDvpkXo9hV/Ma+fL67Yx5LgBpaffhb3/tkKjLWoyiwYlKXi50XkY9ZaLSLhVCPyBlC6yGdMPDxfRC2z1kQgHkFLVQs0etGulw+0u9zf5jIrbnhDQ8hZzT5r6z0WpS31rsHBYP1ugr3tBDsDQmMJjY3mYdYOd6wjEFOCozXacdCOA3Upckazt6DY1Kl5pNvj4e44mwddcmFUlb/BNcMlxiomN4/jC45reFdLDy/LDLaquVy/MDn8two+0CHwXgA+a61VlYvWHD6AFpCBgc1dydjyq0A9IKIaLNYvgyhHKqIxZBjUulHYsz8QfrDP43t7PWocmJsIWZYJWZEJWZI2zE0YmjzIuJaEtjgyUk0qNFCywmAAvUXFvn7h5axmS9Zhc9bhpaxLR0nhW4l0srIkdTSAQjv+jE3GEVkDofD6uhJra/r5kj0d4nWcPjdV6RpbBs8FuoGrRKSrbH3aauXEGFinc53rn0o0HP/HSsttInqJtSFgg4OXvq3OtGMoibiuPFEOrbAtp/n9oMM9e0GJEFOWpIKUtiQc8JQd3kswMFC0Qi5U5RIpUYq+CLgKYgpqHDNcC86gKlqWE+FAEUvJCJe1DoBWfNeeSKbOZeWsmtGKY2jzJqcM3hbgahF5aiKic7JFqTUQplpWtmLtJxG5SkQyDIspOwUdqA7MwRxHpw5ZV4KgxA5nGxkblSwe+hzZ3kohRO4tJVL+HElSsuVrx95ubNLnwZ5F9juvZIVmz/DY2u3kEw3Ml3/ggjccxz3XnlCpTweA24FPiEjb4YA3may0EFDZ9k1twPWZppO+YJS5AGvPEGsXWiXx/Seyh6gRMup0c1gOoiFwjB19etSeUwZ1pHuj/ojm2Qprh7haDvKQdpxNm9Q4VfWj7exciQLZV83MUe8N8l05jcBmOK08/wtCg6NVAdgGPAzcKyJbyjmw6nDAm0pGqZSfOBzDna0nxQ+3odaqCdqDtdR2xO++/932ntPGDNo4t/VzPMBJPPPRVk6eMWPolMJooKy1GjAT0XnVJgXr9KvhU32tk7VWWWt12dpkujdmmK72XtsgDXeIHfo3lAdjj/XOMTpGx+gYHaNjdIyO0TE6RsfoGB2jydD/A5kjhmSdP04pAAAAAElFTkSuQmCC" alt="The Adverse"></div><div><div class="bname">The Adverse</div><div class="bsub">إعداد وتنفيذ</div></div></div>
+<div class="tag">تقرير أداء السوشيال ميديا والإعلانات</div>
+<h1>أمانك</h1>
+<p>فيسبوك وإنستغرام: المشاهدات، والتفاعل، والمتابعون، والصرف الإعلاني</p>
+<div class="period"><span>من 27 نوفمبر 2026</span><span>إلى 10 ديسمبر 2026</span></div>
+</header>
+<div class="kpis">
+<div class="kpi" style="--c:var(--navy)">
+<div class="lbl">إجمالي المشاهدات</div><div class="val">928.5K</div>
+<div class="split"><span>فيسبوك <i>649.7K</i></span><span>إنستغرام <i>278.8K</i></span></div>
+</div>
+<div class="kpi" style="--c:var(--ig2)">
+<div class="lbl">إجمالي التفاعل</div><div class="val">3.7K</div>
+<div class="split"><span>فيسبوك <i>1.6K</i></span><span>إنستغرام <i>2.1K</i></span></div>
+</div>
+<div class="kpi" style="--c:var(--green)">
+<div class="lbl">المتابعون الجدد</div><div class="val">493</div>
+<div class="split"><span>فيسبوك <i>337</i></span><span>إنستغرام <i>156</i></span></div>
+</div>
+<div class="kpi" style="--c:var(--amber)">
+<div class="lbl">الصرف الإعلاني</div><div class="val">$264.05</div>
+<div class="split"><span>3 حملات نشطة</span><span>ظهور <i>714K</i></span></div>
+</div>
+</div>
+<div class="sec-head"><div class="badge fb">f</div><div><h2>صفحة فيسبوك</h2><p>بيانات Meta Business Suite</p></div></div>
+<div class="mini">
+<div class="m"><div><div class="lbl">المشاهدات</div><div class="val">649.7K</div></div><div class="chg">▲ 31.1K%</div></div>
+<div class="m"><div><div class="lbl">التفاعل مع المحتوى</div><div class="val">1.6K</div></div><div class="chg">▲ 3.1K%</div></div>
+<div class="m"><div><div class="lbl">المتابعون الجدد</div><div class="val">337</div></div><div class="chg">▲ 4.7K%</div></div>
+</div>
+<div class="grid2">
+<div class="card full"><h3>المشاهدات اليومية</h3><div class="note">ارتفعت من شبه الصفر إلى أكثر من 70 ألف مشاهدة يومياً، وكانت الذروة يوم 8 ديسمبر.</div><div class="chart-box"><canvas id="fbViews"></canvas></div></div>
+<div class="card"><h3>التفاعل اليومي</h3><div class="note">الذروة يوم 29 نوفمبر بحوالي 230 تفاعل.</div><div class="chart-box"><canvas id="fbInt"></canvas></div></div>
+<div class="card"><h3>المتابعون الجدد يومياً</h3><div class="note">الذروة يوم 29 نوفمبر بحوالي 78 متابع.</div><div class="chart-box"><canvas id="fbFol"></canvas></div></div>
+</div>
+<div class="sec-head"><div class="badge ig">◎</div><div><h2>حساب إنستغرام</h2><p>بيانات Meta Business Suite</p></div></div>
+<div class="mini">
+<div class="m"><div><div class="lbl">المشاهدات</div><div class="val">278.8K</div></div><div class="chg">▲ 2.6K%</div></div>
+<div class="m"><div><div class="lbl">التفاعل مع المحتوى</div><div class="val">2.1K</div></div><div class="chg">▲ 338.4%</div></div>
+<div class="m"><div><div class="lbl">المتابعون الجدد</div><div class="val">156</div></div><div class="chg">▲ 147.6%</div></div>
+</div>
+<div class="grid2">
+<div class="card full"><h3>المشاهدات اليومية</h3><div class="note">من أصل 278.8K مشاهدة: <b>269,471</b> على إنستغرام و<b>9,309</b> على فيسبوك. الذروة يوم 6 ديسمبر بحوالي 35 ألف مشاهدة.</div><div class="chart-box"><canvas id="igViews"></canvas></div></div>
+<div class="card"><h3>التفاعل اليومي</h3><div class="note">الذروة يوم 29 نوفمبر بحوالي 320 تفاعل، وارتفع مرة ثانية يوم 6 ديسمبر.</div><div class="chart-box"><canvas id="igInt"></canvas></div></div>
+<div class="card"><h3>المتابعون الجدد يومياً</h3><div class="note">ذروتان: 29 نوفمبر (حوالي 38) و7 ديسمبر (حوالي 24).</div><div class="chart-box"><canvas id="igFol"></canvas></div></div>
+</div>
+<div class="sec-head"><div class="badge ad">$</div><div><h2>الصرف الإعلاني</h2><p>مدير الإعلانات</p></div></div>
+<div class="mini four">
+<div class="m"><div><div class="lbl">إجمالي الصرف</div><div class="val">$264.05</div></div></div>
+<div class="m"><div><div class="lbl">مرات الظهور</div><div class="val">714,244</div></div></div>
+<div class="m"><div><div class="lbl">الوصول (حسابات)</div><div class="val">478,486</div></div></div>
+<div class="m"><div><div class="lbl">تكلفة الألف ظهور</div><div class="val">$0.37</div></div></div>
+</div>
+<div class="mini">
+<div class="m"><div><div class="lbl">متابعون من الإعلانات</div><div class="val">302</div></div><div class="chg">224 فيسبوك · 78 إنستغرام</div></div>
+<div class="m"><div><div class="lbl">تكلفة المتابع من الإعلانات</div><div class="val">$0.87</div></div></div>
+<div class="m"><div><div class="lbl">نسبة المتابعين من الإعلانات</div><div class="val">61%</div></div><div class="chg">302 من 493</div></div>
+</div>
+<div class="grid2">
+<div class="card full tbl-wrap">
+<h3>أداء الحملات</h3><div class="note">من مدير الإعلانات. الحملات الثلاث نشطة، وحملتا الزيارات والمشاهدات مصنفتان "High performing" (أداء مرتفع).</div>
+<table>
+<thead><tr class="sub"><th>الحملة</th><th>الصرف</th><th>الظهور</th><th>الوصول</th><th>النتيجة</th><th>تكلفة النتيجة</th><th>متابعو فيسبوك</th><th>متابعو إنستغرام</th></tr></thead>
+<tbody>
+<tr><td><b>حملة الوصول</b><br><small style="color:#6b7280">Reach</small></td><td>$115.33</td><td>237,269</td><td>162,885</td><td>8,701 زيارة للصفحة والبروفايل</td><td>$0.01</td><td>223</td><td>71</td></tr>
+<tr><td><b>حملة الزيارات</b><br><small style="color:#6b7280">Traffic</small></td><td>$89.96</td><td>204,725</td><td>130,019</td><td>24,936 نقرة على الرابط</td><td>$0.004</td><td>1</td><td>1</td></tr>
+<tr><td><b>حملة المشاهدات</b><br><small style="color:#6b7280">Views</small></td><td>$58.76</td><td>272,250</td><td>199,753</td><td>71,758 مشاهدة ThruPlay</td><td>$0.001</td><td>—</td><td>6</td></tr>
+</tbody>
+<tfoot><tr><td>الإجمالي</td><td>$264.05</td><td>714,244</td><td>478,486</td><td>—</td><td>—</td><td>224</td><td>78</td></tr></tfoot>
+</table>
+</div>
+<div class="card"><h3>توزيع الصرف على الحملات</h3><div class="note">حملة الوصول أخذت 44% من الميزانية.</div><div class="chart-box"><canvas id="spendPie"></canvas></div></div>
+<div class="card"><h3>المتابعون من كل حملة</h3><div class="note">حملة الوصول جابت 97% من المتابعين القادمين من الإعلانات.</div><div class="chart-box"><canvas id="folBar"></canvas></div></div>
+</div>
+<div class="fineprint">* الفترة في مدير الإعلانات من 26 نوفمبر إلى 9 ديسمبر 2026، كما في لقطة الشاشة. تكلفة الألف ظهور وتكلفة المتابع ونسبة المتابعين من الإعلانات محسوبة من هذه الأرقام.</div>
+<div class="sec-head"><div class="badge sum">≡</div><div><h2>الجدول اليومي</h2><p>مقارنة يومية بين المنصتين</p></div></div>
+<div class="card tbl-wrap">
+<table>
+<thead>
+<tr class="top"><th class="d" rowspan="2">اليوم</th><th class="fb" colspan="3">فيسبوك</th><th class="ig" colspan="3">إنستغرام</th></tr>
+<tr class="sub"><th>المشاهدات</th><th>التفاعل</th><th>متابعون</th><th>المشاهدات</th><th>التفاعل</th><th>متابعون</th></tr>
+</thead>
+<tbody id="tbody"></tbody>
+<tfoot><tr><td>الإجمالي (حسب Meta)</td><td>649,700</td><td>1,600</td><td>337</td><td>278,800</td><td>2,100</td><td>156</td></tr></tfoot>
+</table>
+<div class="fineprint">* الأرقام اليومية تقريبية ومقروءة من الرسوم البيانية في Meta Business Suite. الإجماليات هي الأرقام الرسمية كما تظهر في المنصة. الخانات الفارغة أيام لم تظهر في اللقطات.</div>
+</div>
+<div class="sec-head"><div class="badge sum">★</div><div><h2>أبرز الملاحظات والتوصيات</h2></div></div>
+<div class="insights">
+<div class="ins"><div class="ic" style="background:var(--navy)">١</div><div><b>حوالي مليون مشاهدة على المنصتين</b><span>وصل مجموع المشاهدات إلى 928.5 ألف. فيسبوك جاب 70% منها، وإنستغرام 30%.</span></div></div>
+<div class="ins"><div class="ic" style="background:var(--ig)">٢</div><div><b>جمهور إنستغرام يتفاعل أكثر</b><span>إنستغرام جاب تفاعل أكثر من فيسبوك (2.1K مقابل 1.6K) رغم أن مشاهداته أقل من النصف. يعني جمهور إنستغرام يتفاعل مع المحتوى أكثر بحوالي 3 أضعاف.</span></div></div>
+<div class="ins"><div class="ic" style="background:var(--fb)">٣</div><div><b>فيسبوك يجيب متابعين أكثر</b><span>فيسبوك جاب 337 متابع جديد، أي 68% من المجموع. أغلبهم جاؤوا بين 28 نوفمبر و4 ديسمبر، وبعدها نزل العدد إلى حوالي 10 يومياً.</span></div></div>
+<div class="ins"><div class="ic" style="background:var(--green)">٤</div><div><b>يوم 29 نوفمبر هو الأفضل</b><span>كان ذروة التفاعل والمتابعين على المنصتين. يُنصح بمراجعة المحتوى أو الإعلان اللي نزل بذاك اليوم وتكرار نفس الأسلوب.</span></div></div>
+<div class="ins"><div class="ic" style="background:var(--amber)">٥</div><div><b>صرف قليل ونتائج كبيرة</b><span>بـ 264 دولار فقط وصلت الإعلانات إلى 478 ألف حساب، بتكلفة 0.37 دولار لكل ألف ظهور. وجابت 302 متابع، يعني 61% من كل المتابعين الجدد، بتكلفة 0.87 دولار للمتابع.</span></div></div>
+<div class="ins"><div class="ic" style="background:#ef4444">٦</div><div><b>حملة الوصول هي الأفضل للمتابعين</b><span>جابت 294 متابع من أصل 302، أما حملتا الزيارات والمشاهدات فجابتا متابعين قليلين جداً. حملة المشاهدات حققت 71 ألف مشاهدة ThruPlay بأقل تكلفة، وحملة الزيارات جابت حوالي 25 ألف نقرة.</span></div></div></div>
+<footer><img src="data:image/png;base64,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" alt="" style="width:52px;height:52px;border-radius:10px;display:block;margin:0 auto 6px"><b style="color:#14213d">إعداد: The Adverse</b><br>المصدر: Meta Business Suite ومدير الإعلانات • الفترة: 27 نوفمبر – 10 ديسمبر 2026</footer>
+</div>
+<script>
+const days = ['27 نوف','28 نوف','29 نوف','30 نوف','1 ديس','2 ديس','3 ديس','4 ديس','5 ديس','6 ديس','7 ديس','8 ديس','9 ديس','10 ديس'];
+const fb = {
+views:[1000,17000,32000,41000,49000,56000,55000,67000,57000,68000,69000,73000,60000,null],
+ints:[22,125,228,137,118,182,127,161,105,113,91,114,90,null],
+fols:[0,31,78,31,26,39,27,42,13,11,9,9,12,null]
+};
+const ig = {
+views:[2500,9000,25500,18000,23500,21000,16500,22000,21000,35000,31500,27500,26500,null],
+ints:[95,215,320,180,195,130,133,137,120,207,187,90,75,null],
+fols:[5,17,38,12,7,4,8,12,10,12,24,6,null,null]
+};
+Chart.defaults.font.family='Tajawal';
+Chart.defaults.color='#6b7280';
+function grad(ctx,c){const g=ctx.createLinearGradient(0,0,0,270);g.addColorStop(0,c+'55');g.addColorStop(1,c+'00');return g;}
+function chart(id,data,color,label,isBar){
+const el=document.getElementById(id),ctx=el.getContext('2d');
+new Chart(el,{type:isBar?'bar':'line',
+data:{labels:days,datasets:[{label,data,borderColor:color,backgroundColor:isBar?color+'cc':grad(ctx,color),fill:!isBar,tension:.35,borderWidth:3,pointRadius:3,pointBackgroundColor:color,borderRadius:6}]},
+options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{rtl:true,callbacks:{label:c=>label+': '+(c.raw??0).toLocaleString('en-US')}}},
+scales:{x:{reverse:true,grid:{display:false}},y:{position:'right',beginAtZero:true,grid:{color:'#eef1f7'},ticks:{callback:v=>v>=1000?(v/1000)+'K':v}}}}});
+}
+chart('fbViews',fb.views,'#1877f2','المشاهدات');
+chart('fbInt',fb.ints,'#1877f2','التفاعل',true);
+chart('fbFol',fb.fols,'#0b2a5b','متابعون جدد',true);
+chart('igViews',ig.views,'#d62976','المشاهدات');
+chart('igInt',ig.ints,'#962fbf','التفاعل',true);
+chart('igFol',ig.fols,'#d62976','متابعون جدد',true);
+new Chart(document.getElementById('spendPie'),{type:'doughnut',
+data:{labels:['حملة الوصول','حملة الزيارات','حملة المشاهدات'],datasets:[{data:[115.33,89.96,58.76],backgroundColor:['#f59e0b','#1877f2','#962fbf'],borderWidth:3,borderColor:'#fff'}]},
+options:{maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',rtl:true},tooltip:{rtl:true,callbacks:{label:c=>c.label+': $'+c.raw+' ('+Math.round(c.raw/264.05*100)+'%)'}}}}});
+new Chart(document.getElementById('folBar'),{type:'bar',
+data:{labels:['حملة الوصول','حملة الزيارات','حملة المشاهدات'],datasets:[
+{label:'فيسبوك',data:[223,1,0],backgroundColor:'#1877f2',borderRadius:6},
+{label:'إنستغرام',data:[71,1,6],backgroundColor:'#d62976',borderRadius:6}]},
+options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',rtl:true},tooltip:{rtl:true}},
+scales:{x:{stacked:true,reverse:true,grid:{display:false}},y:{stacked:true,position:'right',beginAtZero:true,grid:{color:'#eef1f7'}}}}});
+const f=v=>v===null?'—':v.toLocaleString('en-US');
+const tb=document.getElementById('tbody');
+days.forEach((d,i)=>{
+if(fb.views[i]===null && ig.views[i]===null) return;
+const tr=document.createElement('tr');
+tr.innerHTML='<td><b>'+d+'</b></td><td>'+f(fb.views[i])+'</td><td>'+f(fb.ints[i])+'</td><td>'+f(fb.fols[i])+'</td><td>'+f(ig.views[i])+'</td><td>'+f(ig.ints[i])+'</td><td>'+f(ig.fols[i])+'</td>';
+tb.appendChild(tr);
+});
+</script>
+</body>
+</html>
